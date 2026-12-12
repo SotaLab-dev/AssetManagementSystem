@@ -6,29 +6,28 @@ import type { AssetItem, AssetLayoutContext } from "../../types/Asset";
 import RoutePath from "../../constants/Routes";
 import { AssetMode } from "../../types/AssetMode";
 
-
 const AssetCreate = () => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const { setAssets } =
-        useOutletContext<AssetLayoutContext>();
+  const { setAssets } = useOutletContext<AssetLayoutContext>();
 
-    const handleSave = (newAsset: AssetItem) => {
-        setAssets((prev) => [...prev, newAsset]);
+  const handleSave = (newAsset: AssetItem) => {
+    setAssets((prev) => [...prev, newAsset]);
 
-        navigate(RoutePath.assets);
-    };
+    navigate(RoutePath.assets);
+  };
 
-    const handleCancel = () => {
-        navigate(RoutePath.assets);
-    };
+  const handleCancel = () => {
+    navigate(RoutePath.assets);
+  };
 
-    return (
-        <AssetForm
-            mode={AssetMode.CREATE}
-            onSave={handleSave}
-            onCancel={handleCancel} />
-    );
+  return (
+    <AssetForm
+      mode={AssetMode.CREATE}
+      onSave={handleSave}
+      onCancel={handleCancel}
+    />
+  );
 };
 
 export default AssetCreate;

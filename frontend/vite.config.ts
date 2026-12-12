@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -14,7 +14,7 @@ export default defineConfig({
         secure: false,
         configure: (proxy, options) => {
           proxy.on("proxyReq", (_proxyReq, req, res) => {
-            if(!options.target) return;
+            if (!options.target) return;
             const target = new URL(options.target);
             const finalUrl = `${target.origin}${req.url}`;
             res.setHeader("X-Proxy-Target-URL", finalUrl);

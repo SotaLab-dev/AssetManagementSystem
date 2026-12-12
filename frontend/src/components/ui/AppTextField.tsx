@@ -6,7 +6,6 @@ type AppTextFieldProps = TextFieldProps & {
   label: string | ReactNode;
 };
 
-
 const AppTextField = ({
   fullWidth = true,
   sx,
@@ -17,9 +16,9 @@ const AppTextField = ({
       {...props}
       fullWidth={fullWidth}
       sx={{
-          "& .MuiInputBase-root": {
-              height: 56,
-          },
+        "& .MuiInputBase-root": {
+          height: 56,
+        },
         "& .MuiInputLabel-root": {
           transform: "translate(14px, 18px) scale(1)",
         },

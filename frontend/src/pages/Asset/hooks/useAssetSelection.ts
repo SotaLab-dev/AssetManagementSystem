@@ -6,170 +6,162 @@ import { GetAssets } from "../../../components/AssetLayout/AssetLayout";
 import api from "../../../services/api/axios";
 
 type UseAssetSelectionProps = {
-    setAssets: React.Dispatch<React.SetStateAction<AssetItem[]>>;
-    paginatedAssets: AssetItem[];
+  setAssets: React.Dispatch<React.SetStateAction<AssetItem[]>>;
+  paginatedAssets: AssetItem[];
 };
 
 export const useAssetSelection = ({
-    setAssets,
-    paginatedAssets,
+  setAssets,
+  paginatedAssets,
 }: UseAssetSelectionProps) => {
-    const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>([]);
-    const [isStatusDialogOpen, setIsStatusDialogOpen] = useState<boolean>(false);
-    const [bulkStatus, setBulkStatus] = useState(DEFAULT_ASSET_STATUS);
-    const [deleteSuccess, setDeleteSuccess] = useState<boolean>(false);
-    const [confirmDialogOpen, setConfirmDialogOpen] = useState<boolean>(false);
-    const [informationDialogOpen, setInformationDialogOpen] = useState<boolean>(false);
-    const [informationBulkDialogOpen, setInformationBulkDialogOpen] = useState<boolean>(false);
+  const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>([]);
+  const [isStatusDialogOpen, setIsStatusDialogOpen] = useState<boolean>(false);
+  const [bulkStatus, setBulkStatus] = useState(DEFAULT_ASSET_STATUS);
+  const [deleteSuccess, setDeleteSuccess] = useState<boolean>(false);
+  const [confirmDialogOpen, setConfirmDialogOpen] = useState<boolean>(false);
+  const [informationDialogOpen, setInformationDialogOpen] =
+    useState<boolean>(false);
+  const [informationBulkDialogOpen, setInformationBulkDialogOpen] =
+    useState<boolean>(false);
 
-    const handleSelectAsset = (id: string) => {
-        setSelectedAssetIds((prev) =>
-            prev.includes(id)
-                ? prev.filter((selectedId) => selectedId !== id)
-                : [...prev, id],
-        );
-    };
+  const handleSelectAsset = (id: string) => {
+    setSelectedAssetIds((prev) =>
+      prev.includes(id)
+        ? prev.filter((selectedId) => selectedId !== id)
+        : [...prev, id],
+    );
+  };
 
-    const handleSelectAll = () => {
-        const currentPageIds = paginatedAssets.map(
-            (asset) => asset.id,
-        );
+  const handleSelectAll = () => {
+    const currentPageIds = paginatedAssets.map((asset) => asset.id);
 
-        if (currentPageIds.length === 0) {
-            return;
-        };
-
-        const allSelected = currentPageIds.every((id) =>
-            selectedAssetIds.includes(id),
-        );
-
-        if (allSelected) {
-            setSelectedAssetIds((prev) =>
-                prev.filter(
-                    (id) => !currentPageIds.includes(id),
-                ),
-            );
-            return;
-        }
-        setSelectedAssetIds((prev) => [
-            ...new Set([...prev, ...currentPageIds]),
-        ]);
-    };
-
-    const handleDelete = async (id: string) => {
-        try {
-            const res = await api.delete(`/assets/${id}`);
-            if (res.status === 200) {
-                const data = await GetAssets();
-                setAssets(data);
-
-                setDeleteSuccess(true);
-                setInformationDialogOpen(true);
-            }
-            else {
-                console.log(res.status)
-            }
-        }
-        catch (err) {
-            console.error("API error", err);
-        }
+    if (currentPageIds.length === 0) {
+      return;
     }
 
-    const handleDeleteInformationDialogClose = () => {
-        setInformationDialogOpen(false);
-        setDeleteSuccess(false);
-    };
+    const allSelected = currentPageIds.every((id) =>
+      selectedAssetIds.includes(id),
+    );
 
-    const handleDeleteDialogClose = () => {
-        setConfirmDialogOpen(false);
+    if (allSelected) {
+      setSelectedAssetIds((prev) =>
+        prev.filter((id) => !currentPageIds.includes(id)),
+      );
+      return;
+    }
+    setSelectedAssetIds((prev) => [...new Set([...prev, ...currentPageIds])]);
+  };
+
+  const handleDelete = async (id: string) => {
+    try {
+      const res = await api.delete(`/assets/${id}`);
+      if (res.status === 200) {
+        const data = await GetAssets();
+        setAssets(data);
+
+        setDeleteSuccess(true);
+        setInformationDialogOpen(true);
+      } else {
+        console.log(res.status);
+      }
+    } catch (err) {
+      console.error("API error", err);
+    }
+  };
+
+  const handleDeleteInformationDialogClose = () => {
+    setInformationDialogOpen(false);
+    setDeleteSuccess(false);
+  };
+
+  const handleDeleteDialogClose = () => {
+    setConfirmDialogOpen(false);
+  };
+
+  const handleBulkDelete = async () => {
+    try {
+      setConfirmDialogOpen(false);
+      const res = await api.delete("/assets/bulk", {
+        data: { ids: selectedAssetIds },
+      });
+
+      if (res.status === 200) {
+        const data = await GetAssets();
+        setAssets(data);
+
+        setDeleteSuccess(true);
+        setInformationBulkDialogOpen(true);
+      }
+    } catch (err) {
+      console.error("API error", err);
+    }
+  };
+
+  const handleBulkDeleteConfirmDialogClose = () => {
+    setConfirmDialogOpen(false);
+  };
+
+  const handleBulkDeleteInformationDialogClose = () => {
+    setInformationBulkDialogOpen(false);
+    setSelectedAssetIds([]);
+  };
+
+  const handleOpenStatusDialog = () => {
+    if (selectedAssetIds.length === 0) {
+      return;
     }
 
-    const handleBulkDelete = async () => {
-        try {
-            setConfirmDialogOpen(false);
-            const res = await api.delete("/assets/bulk", {
-                data: { ids: selectedAssetIds }
-            });
+    setBulkStatus(DEFAULT_ASSET_STATUS);
+    setIsStatusDialogOpen(true);
+  };
 
-            if (res.status === 200) {
-                const data = await GetAssets();
-                setAssets(data);
+  const handleCloseStatusDialog = () => {
+    setIsStatusDialogOpen(false);
+  };
 
-                setDeleteSuccess(true);
-                setInformationBulkDialogOpen(true);
-            }
-        }
-        catch (err) {
-            console.error("API error", err);
-        }
-    };
+  const handleBulkStatusChange = async () => {
+    try {
+      if (selectedAssetIds.length === 0) {
+        return;
+      }
+      const res = await api.patch("/assets/bulk", {
+        ids: selectedAssetIds,
+        status: bulkStatus,
+      });
 
-    const handleBulkDeleteConfirmDialogClose = () => {
-        setConfirmDialogOpen(false);
-    };
+      if (res.status === 200) {
+        const data = await GetAssets();
+        setAssets(data);
+      }
+      setSelectedAssetIds([]);
+      setIsStatusDialogOpen(false);
+    } catch (err) {
+      console.error("API error", err);
+    }
+  };
 
-    const handleBulkDeleteInformationDialogClose = () => {
-        setInformationBulkDialogOpen(false);
-        setSelectedAssetIds([]);
-    };
-
-    const handleOpenStatusDialog = () => {
-        if (selectedAssetIds.length === 0) {
-            return;
-        }
-
-        setBulkStatus(DEFAULT_ASSET_STATUS);
-        setIsStatusDialogOpen(true);
-    };
-
-    const handleCloseStatusDialog = () => {
-        setIsStatusDialogOpen(false);
-    };
-
-    const handleBulkStatusChange = async () => {
-        try {
-            if (selectedAssetIds.length === 0) {
-                return;
-            };
-            const res = await api.patch("/assets/bulk", {
-                ids: selectedAssetIds,
-                status: bulkStatus
-            });
-
-            if (res.status === 200) {
-                const data = await GetAssets();
-                setAssets(data);
-            }
-            setSelectedAssetIds([]);
-            setIsStatusDialogOpen(false);
-        }
-        catch (err) {
-            console.error("API error", err);
-        }
-    };
-
-    return {
-        selectedAssetIds,
-        isStatusDialogOpen,
-        bulkStatus,
-        setBulkStatus,
-        deleteSuccess,
-        confirmDialogOpen,
-        setConfirmDialogOpen,
-        informationDialogOpen,
-        setInformationDialogOpen,
-        informationBulkDialogOpen,
-        setInformationBulkDialogOpen,
-        handleSelectAsset,
-        handleSelectAll,
-        handleDelete,
-        handleDeleteInformationDialogClose,
-        handleBulkDelete,
-        handleDeleteDialogClose,
-        handleBulkDeleteInformationDialogClose,
-        handleBulkDeleteConfirmDialogClose,
-        handleOpenStatusDialog,
-        handleCloseStatusDialog,
-        handleBulkStatusChange
-    };
+  return {
+    selectedAssetIds,
+    isStatusDialogOpen,
+    bulkStatus,
+    setBulkStatus,
+    deleteSuccess,
+    confirmDialogOpen,
+    setConfirmDialogOpen,
+    informationDialogOpen,
+    setInformationDialogOpen,
+    informationBulkDialogOpen,
+    setInformationBulkDialogOpen,
+    handleSelectAsset,
+    handleSelectAll,
+    handleDelete,
+    handleDeleteInformationDialogClose,
+    handleBulkDelete,
+    handleDeleteDialogClose,
+    handleBulkDeleteInformationDialogClose,
+    handleBulkDeleteConfirmDialogClose,
+    handleOpenStatusDialog,
+    handleCloseStatusDialog,
+    handleBulkStatusChange,
+  };
 };

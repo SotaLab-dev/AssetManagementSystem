@@ -1,25 +1,25 @@
 const Routes = {
-    login: "/login",
+  login: "/login",
 
-    accountManage: "/account/manage",
+  accountManage: "/account/manage",
 
-    accountSetting: "/account/setting",
+  accountSetting: "/account/setting",
 
-    accountEdit: "/account/edit/:accountId",
+  accountEdit: "/account/edit/:accountId",
 
-    dashboard: "/",
+  dashboard: "/",
 
-    assets: "/assets",
+  assets: "/assets",
 
-    assetCreate: "/assets/create",
+  assetCreate: "/assets/create",
 
-    assetEdit: "/assets/edit/:id",
+  assetEdit: "/assets/edit/:id",
 
-    users: "/users",
+  users: "/users",
 
-    auditLogs: "/audit-logs",
+  auditLogs: "/audit-logs",
 
-    settings: "/settings",
+  settings: "/settings",
 } as const;
 
 export default Routes;

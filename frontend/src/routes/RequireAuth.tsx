@@ -4,27 +4,27 @@ import api from "../services/api/axios";
 import { useAuthStore } from "../stores/authStore";
 
 type RequireAuthProps = {
-    children: ReactNode;
-}
+  children: ReactNode;
+};
 
 export const RequireAuth = ({ children }: RequireAuthProps) => {
   const [loading, setLoading] = useState(true);
   const [authorized, setAuthorized] = useState(false);
   const setUser = useAuthStore((s) => s.setUser);
- 
+
   useEffect(() => {
     const checkAuth = async () => {
       try {
         const res = await api.get("/auth/me");
         setUser(res.data);
         setAuthorized(true);
-    } catch (error) {
+      } catch (error) {
         setUser(null);
         setAuthorized(false);
-    } finally {
+      } finally {
         setLoading(false);
-    }
-  }
+      }
+    };
 
     checkAuth();
   }, [setUser]);

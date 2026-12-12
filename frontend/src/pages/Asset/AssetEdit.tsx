@@ -7,42 +7,35 @@ import { useOutletContext } from "react-router-dom";
 import { AssetMode } from "../../types/AssetMode";
 
 export const AssetEdit = () => {
-    const { id } = useParams();
-    const navigate = useNavigate();
-    const { assets, setAssets } =
-        useOutletContext<AssetLayoutContext>();
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { assets, setAssets } = useOutletContext<AssetLayoutContext>();
 
-    const asset = assets.find(
-        (item) => item.id === id
+  const asset = assets.find((item) => item.id === id);
+  if (!asset) {
+    return null;
+  }
+
+  const handleSave = (updatedAsset: AssetItem) => {
+    setAssets((prev) =>
+      prev.map((item) => (item.id === updatedAsset.id ? updatedAsset : item)),
     );
-    if (!asset) {
-        return null;
-    }
 
-    const handleSave = (updatedAsset: AssetItem) => {
-        setAssets((prev) =>
-            prev.map((item) =>
-                item.id === updatedAsset.id
-                    ? updatedAsset
-                    : item
-            )
-        );
+    navigate(RoutePath.assets);
+  };
 
-        navigate(RoutePath.assets);
-    };
+  const handleCancel = () => {
+    navigate(RoutePath.assets);
+  };
 
-    const handleCancel = () => {
-        navigate(RoutePath.assets);
-    };
-
-    return (
-            <AssetForm
-                initialAsset={asset}
-                mode={AssetMode.EDIT}
-                onSave={handleSave}
-                onCancel={handleCancel}
-            />
-    );
+  return (
+    <AssetForm
+      initialAsset={asset}
+      mode={AssetMode.EDIT}
+      onSave={handleSave}
+      onCancel={handleCancel}
+    />
+  );
 };
 
 export default AssetEdit;
