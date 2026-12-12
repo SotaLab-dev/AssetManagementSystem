@@ -248,15 +248,17 @@ namespace AssetManagementSystem.Api.Controllers
         [HttpDelete("bulk")]
         public async Task<ActionResult> DeleteAssetsAsync([FromBody] BulkDeleteRequest request)
         {
-            if(request == null)
+            if (request == null)
             {
                 return BadRequest();
-            };
+            }
+            ;
 
-            if(request.Ids.Length == 0)
+            if (request.Ids.Length == 0)
             {
                 return BadRequest();
-            };
+            }
+            ;
 
             var assets = await _assetContext.Assets
                 .Where(a => request.Ids.Contains(a.Id))

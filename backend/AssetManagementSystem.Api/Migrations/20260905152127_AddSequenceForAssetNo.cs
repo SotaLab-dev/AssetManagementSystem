@@ -17,7 +17,7 @@ namespace AssetManagementSystem.Api.Migrations
                 name: "Seq_AssetNo",
                 schema: "dbo",
                 startValue: 1L,
-                incrementBy:1);
+                incrementBy: 1);
         }
 
         /// <inheritdoc />

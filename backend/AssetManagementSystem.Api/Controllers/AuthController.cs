@@ -245,7 +245,7 @@ namespace AssetManagementSystem.Api.Controllers
                                      })
                                      .FirstOrDefaultAsync();
 
-            if(accountInfo == null)
+            if (accountInfo == null)
             {
                 return NotFound();
             }
@@ -305,7 +305,7 @@ namespace AssetManagementSystem.Api.Controllers
                 return NotFound();
             }
 
-            if(account.AccountName != model.AccountName)
+            if (account.AccountName != model.AccountName)
             {
                 var isExistAccountName = await _authContext.Accounts.AnyAsync(a =>
                                             a.UserId == model.UserId &&

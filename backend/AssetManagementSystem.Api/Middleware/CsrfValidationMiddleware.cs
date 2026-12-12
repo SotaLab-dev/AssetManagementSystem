@@ -30,9 +30,9 @@
                    string.IsNullOrEmpty(csrfHeader) ||
                    csrfCookie != csrfHeader)
                 {
-                   context.Response.StatusCode = StatusCodes.Status403Forbidden;
-                   await context.Response.WriteAsync("CSRF validation failed");
-                   return;
+                    context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                    await context.Response.WriteAsync("CSRF validation failed");
+                    return;
                 }
             }
 

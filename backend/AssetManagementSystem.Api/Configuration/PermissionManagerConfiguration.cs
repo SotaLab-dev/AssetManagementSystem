@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace AssetManagementSystem.Api.Configuration
 {
-    public class PermissionManagerConfiguration: IEntityTypeConfiguration<PermissionManager>
+    public class PermissionManagerConfiguration : IEntityTypeConfiguration<PermissionManager>
     {
         public void Configure(EntityTypeBuilder<PermissionManager> entity)
         {

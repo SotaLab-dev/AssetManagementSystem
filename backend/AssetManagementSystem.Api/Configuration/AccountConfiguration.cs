@@ -32,7 +32,7 @@ namespace AssetManagementSystem.Api.Configuration
                       .HasMaxLength(20)
                       .HasColumnName("アカウント名");
 
-            entity.HasIndex(a => new { a.UserId, a.AccountName})
+            entity.HasIndex(a => new { a.UserId, a.AccountName })
                       .IsUnique();
 
             entity.Property(a => a.Password)
