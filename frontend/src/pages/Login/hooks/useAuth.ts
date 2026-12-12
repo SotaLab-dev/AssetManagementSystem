@@ -1,9 +1,11 @@
 import { useNavigate } from "react-router-dom";
 import Routes from "../../../constants/Routes";
 import api from "../../../services/api/axios";
+import { useAuthStore } from "../../../stores/authStore";
 
 const useAuth = () => {
     const navigate = useNavigate();
+    const setUser = useAuthStore((s) => s.setUser);
 
     const handleLogin = async (
         userId: string,
@@ -37,7 +39,8 @@ const useAuth = () => {
                 // TODO エラーメッセージの表示方法は要検討
                 return;
             }
-
+            
+            setUser(res.data);
             navigate(Routes.dashboard);
         }
         catch (error) {
@@ -51,6 +54,8 @@ const useAuth = () => {
             // TODO エラーメッセージの表示方法は要検討
             return;
         }
+
+        setUser(null);
         navigate(Routes.login);
     };
     return {

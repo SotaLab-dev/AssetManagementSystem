@@ -4,6 +4,8 @@ import AccountForm from "./components/AccountForm";
 import api from "../../services/api/axios";
 import useAccountForm from "./hooks/useAccountForm";
 import usePasswordVisibility from "./hooks/usePasswordVisibility";
+import { useAuthStore } from "../../stores/authStore";
+import { PERMISSION_SUPER_ADMIN } from "../../constants/Permission";
 
 const AccountCreate = () => {
     const {
@@ -15,6 +17,8 @@ const AccountCreate = () => {
         setPassword,
         passwordReinput,
         setPasswordReinput,
+        permission,
+        setPermission
     } = useAccountForm();
 
     const {
@@ -48,14 +52,21 @@ const AccountCreate = () => {
                 return;
             }
 
+            const user = useAuthStore((s) => s.user);
+            const isSuperAdmin = user?.permissionId === PERMISSION_SUPER_ADMIN;
+
+            // 検証（SuperAdmin のときだけ選択必須）
+            if (isSuperAdmin && permission === "") return;
+
             const request = {
                 UserId: userId,
                 AccountName: accountName,
-                Password: password
+                Password: password,
+                Permission: isSuperAdmin ? Number(permission) : 0,
             }
 
             const res = await api.post("/auth/create", request);
-            if (res.status !== 201) {
+            if (res.status != 401) {
                 // TODO エラーメッセージの表示方法は要検討
                 return;
             }
@@ -83,6 +94,8 @@ const AccountCreate = () => {
                 setPasswordReinput,
                 showPassword,
                 showPasswordReinput,
+                permission,
+                setPermission,
                 onTogglePassword: togglePasswordVisibility,
                 onTogglePasswordReinput: togglePasswordReinputVisibility,
                 onCancel: handleCancel,

@@ -27,12 +27,12 @@
                 var csrfHeader = context.Request.Headers["X-CSRF-Token"].FirstOrDefault();
 
                 if (string.IsNullOrEmpty(csrfCookie) ||
-                    string.IsNullOrEmpty(csrfHeader) ||
-                    csrfCookie != csrfHeader)
+                   string.IsNullOrEmpty(csrfHeader) ||
+                   csrfCookie != csrfHeader)
                 {
-                    context.Response.StatusCode = StatusCodes.Status403Forbidden;
-                    await context.Response.WriteAsync("CSRF validation failed");
-                    return;
+                   context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                   await context.Response.WriteAsync("CSRF validation failed");
+                   return;
                 }
             }
 

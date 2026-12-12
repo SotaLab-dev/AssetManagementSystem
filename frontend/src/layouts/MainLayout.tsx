@@ -4,11 +4,20 @@ import { Outlet } from "react-router-dom";
 import Footer from "../components/layout/Footer/Footer";
 import Header from "../components/layout/Header/Header";
 import Sidebar from "../components/layout/Sidebar/Sidebar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AppMode } from "../types/AppMode";
+import { useAuthStore } from "../stores/authStore";
+import api from "../services/api/axios";
 
 const MainLayout = () => {
     const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
+    const setUser = useAuthStore((s) => s.setUser);
+
+    useEffect(() => {
+        api.get("/auth/me")
+            .then((res) => setUser(res.data))
+            .catch(() => setUser(null));
+    }, [setUser]);
 
     return (
         <Box

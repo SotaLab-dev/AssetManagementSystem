@@ -1,4 +1,5 @@
 export const Messages = {
+    appName: "Asset Management System",
     assetName: {
         requiredMessage: "備品名は必須です。",
         maxLengthMessage: "備品名は50文字以内で入力してください"

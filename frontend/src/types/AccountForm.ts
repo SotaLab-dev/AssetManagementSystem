@@ -23,6 +23,8 @@ export type AccountCreateProps = {
     setPasswordReinput: Dispatch<SetStateAction<string>>,
     showPassword: boolean,
     showPasswordReinput: boolean,
+    permission: string,
+    setPermission: Dispatch<SetStateAction<string>>,
     onTogglePassword: () => void;
     onTogglePasswordReinput: () => void;
     onCancel: () => void;

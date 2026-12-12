@@ -1,4 +1,5 @@
 ﻿using AssetManagementSystem.Api.Data;
+using AssetManagementSystem.Api.Domain;
 using AssetManagementSystem.Api.DTO;
 using AssetManagementSystem.Api.Entities;
 using AssetManagementSystem.Api.Interfaces;
@@ -7,6 +8,7 @@ using AssetManagementSystem.Api.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace AssetManagementSystem.Api.Controllers
 {
@@ -33,6 +35,23 @@ namespace AssetManagementSystem.Api.Controllers
             _authContext = authDbContext;
             _passwordService = passwordService;
             _jwtService = jwtService;
+        }
+
+        /// <summary>
+        /// ログイン中ユーザーの権限IDを取得する。
+        /// 未登録（PermissionManagerに行が無い）場合は null。
+        /// </summary>
+        private async Task<int?> GetCallerPermissionIdAsync()
+        {
+            // [Authorize] を通過したリクエストでは、JWTのクレームが User に入っている
+            var userId = User.FindFirstValue("userId");
+            var accountName = User.FindFirstValue("accountName");
+            if (userId == null || accountName == null) return null;
+
+            return await _authContext.Accounts
+                .Where(a => a.UserId == userId && a.AccountName == accountName)
+                .SelectMany(a => a.PermissionManager.Select(pm => (int?)pm.PermissionId))
+                .FirstOrDefaultAsync();
         }
 
         [AllowAnonymous]
@@ -97,7 +116,18 @@ namespace AssetManagementSystem.Api.Controllers
                 Expires = DateTimeOffset.UtcNow.AddHours(1)
             });
 
-            return Ok();
+            var permissionId = await _authContext.PermissionManager
+                .Where(pm => pm.AccountId == account.AccountId)
+                .Select(pm => (int?)pm.PermissionId)
+                .FirstOrDefaultAsync();
+
+            return Ok(new
+            {
+                accountId = account.AccountId,
+                userId = account.UserId,
+                accountName = account.AccountName,
+                permissionId
+            });
 
         }
 
@@ -115,36 +145,51 @@ namespace AssetManagementSystem.Api.Controllers
         [HttpPost("create")]
         public async Task<IActionResult> Create([FromBody] AccountCreateModel model)
         {
-            if (string.IsNullOrWhiteSpace(model.UserId))
+            // ---- 入力チェック ----
+            if (string.IsNullOrWhiteSpace(model.UserId) || model.UserId.Length > 20)
             {
                 return BadRequest();
             }
 
-            if (model.UserId.Length > 20)
+            if (string.IsNullOrWhiteSpace(model.AccountName) || model.AccountName.Length > 20)
             {
                 return BadRequest();
             }
 
-            if (string.IsNullOrWhiteSpace(model.AccountName))
+            if (string.IsNullOrWhiteSpace(model.Password) ||
+                model.Password.Length < 8 || model.Password.Length > 64)
             {
                 return BadRequest();
             }
 
-            if (model.AccountName.Length > 20)
+            // 権限IDが PermissionsList に定義された値か（未指定=0 は Viewer として有効）
+            if (!Enum.IsDefined(typeof(PermissionsList), model.Permission))
             {
                 return BadRequest();
             }
 
-            if (string.IsNullOrWhiteSpace(model.Password))
+            // ---- 実行者の権限チェック ----
+            // 権限を設定できるのはシステム管理者(SuperAdmin)のみ。
+            // それ以外のユーザーは Viewer(0) 固定でしかアカウントを作れない。
+            var callerPermission = await GetCallerPermissionIdAsync();
+            var isSuperAdmin = callerPermission == (int)PermissionsList.SuperAdmin;
+
+            if (!isSuperAdmin && model.Permission != (int)PermissionsList.Viewer)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden);
+            }
+
+            // ---- 付与する権限がDBのマスタに存在するか ----
+            // （マスタ未同期のまま外部キー違反で500になるのを防ぐ）
+            bool isPermissionExists = await _authContext.Permissions
+                .AnyAsync(p => p.PermissionId == model.Permission);
+
+            if (!isPermissionExists)
             {
                 return BadRequest();
             }
 
-            if (model.Password.Length < 8 || model.Password.Length > 64)
-            {
-                return BadRequest();
-            }
-
+            // ---- ユーザー・アカウントの存在／重複チェック ----
             bool isUserExists = await _authContext.Users.AnyAsync(u => u.UserId == model.UserId);
 
             if (!isUserExists)
@@ -152,18 +197,18 @@ namespace AssetManagementSystem.Api.Controllers
                 return NotFound();
             }
 
-            bool isAccountNameDuplicate = await _authContext.Accounts.AnyAsync(a => a.UserId == model.UserId && a.AccountName == model.AccountName);
+            bool isAccountNameDuplicate = await _authContext.Accounts
+                .AnyAsync(a => a.UserId == model.UserId && a.AccountName == model.AccountName);
 
             if (isAccountNameDuplicate)
             {
                 return BadRequest();
             }
 
+            // ---- アカウント作成 ----
             string passwordHash = _passwordService.HashPassword(model.Password);
 
-            DateTime now = DateTime.Now;
-
-            var formattedTime = now.ToString("yyyy/MM/dd HH:mm:ss");
+            var formattedTime = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
 
             var account = new Accounts
             {
@@ -176,11 +221,18 @@ namespace AssetManagementSystem.Api.Controllers
             };
 
             _authContext.Accounts.Add(account);
+
+            // アカウントと権限を同じ SaveChanges で保存する（どちらか失敗したら両方ロールバック）
+            _authContext.PermissionManager.Add(new PermissionManager
+            {
+                AccountId = account.AccountId,
+                PermissionId = model.Permission
+            });
+
             await _authContext.SaveChangesAsync();
 
             return StatusCode(StatusCodes.Status201Created);
         }
-
         [HttpGet("account/{accountId}")]
         public async Task<IActionResult> GetUserId(Guid accountId)
         {
@@ -302,34 +354,28 @@ namespace AssetManagementSystem.Api.Controllers
             return NoContent();
         }
 
-        [AllowAnonymous]
+        [Authorize]
         [HttpGet("me")]
         public async Task<IActionResult> Me()
         {
-            var token = Request.Cookies["token"];
+            var userId = User.FindFirstValue("userId");
+            var accountName = User.FindFirstValue("accountName");
 
-            if (string.IsNullOrWhiteSpace(token))
-            {
-                return BadRequest();
-            }
+            var me = await _authContext.Accounts
+                .AsNoTracking()
+                .Where(a => a.UserId == userId && a.AccountName == accountName)
+                .Select(a => new
+                {
+                    accountId = a.AccountId,
+                    userId = a.UserId,
+                    accountName = a.AccountName,
+                    permissionId = a.PermissionManager
+                        .Select(pm => (int?)pm.PermissionId)
+                        .FirstOrDefault()
+                })
+                .FirstOrDefaultAsync();
 
-            var userId = _jwtService.ValidateAndGetUserId(token);
-
-            var accountName = _jwtService.ValidateAndGetUserId(token);
-
-            var account = _authContext.Accounts
-                                      .FirstOrDefault(a => a.UserId == userId &&
-                                                           a.AccountName == accountName);
-
-            if (account == null)
-                return NotFound();
-
-            return Ok(new
-            {
-                accountId = account.AccountId,
-                accountName = account.AccountName,
-                userId = account.UserId
-            });
+            return me == null ? Unauthorized() : Ok(me);
         }
     }
 }

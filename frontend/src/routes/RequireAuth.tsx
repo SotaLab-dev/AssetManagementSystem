@@ -1,6 +1,7 @@
 import { Navigate } from "react-router-dom";
 import { useEffect, useState, type ReactNode } from "react";
 import api from "../services/api/axios";
+import { useAuthStore } from "../stores/authStore";
 
 type RequireAuthProps = {
     children: ReactNode;
@@ -9,22 +10,24 @@ type RequireAuthProps = {
 export const RequireAuth = ({ children }: RequireAuthProps) => {
   const [loading, setLoading] = useState(true);
   const [authorized, setAuthorized] = useState(false);
+  const setUser = useAuthStore((s) => s.setUser);
  
   useEffect(() => {
     const checkAuth = async () => {
-      const res = await api.get("/auth/me");
-
-      if (res.status === 200) {
+      try {
+        const res = await api.get("/auth/me");
+        setUser(res.data);
         setAuthorized(true);
-      } else {
+    } catch (error) {
+        setUser(null);
         setAuthorized(false);
-      }
-
-      setLoading(false);
-    };
+    } finally {
+        setLoading(false);
+    }
+  }
 
     checkAuth();
-  }, []);
+  }, [setUser]);
 
   if (loading) {
     return <div>Loading...</div>;

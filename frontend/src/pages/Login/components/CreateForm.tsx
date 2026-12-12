@@ -3,6 +3,9 @@ import AppButton from "../../../components/ui/AppButton";
 import AppTextField from "../../../components/ui/AppTextField";
 import { Box, IconButton, InputAdornment, Paper, Stack, Typography } from "@mui/material";
 import type { AccountCreateProps } from "../../../types/AccountForm";
+import { PERMISSION_SUPER_ADMIN, permissionOptions } from "../../../constants/Permission";
+import AppSelect from "../../../components/ui/AppSelect";
+import { useAuthStore } from "../../../stores/authStore";
 
 const CreateForm = ({
     userId,
@@ -15,6 +18,8 @@ const CreateForm = ({
     setPasswordReinput,
     showPassword,
     showPasswordReinput,
+    permission,
+    setPermission,
     onTogglePassword,
     onTogglePasswordReinput,
     onCancel,
@@ -22,6 +27,10 @@ const CreateForm = ({
     title,
     onSubmitButtonName
 }: AccountCreateProps & { title: string, onSubmitButtonName: string }) => {
+
+    const user = useAuthStore((s) => s.user);
+    const isSuperAdmin = user?.permissionId === PERMISSION_SUPER_ADMIN;
+
     return (
         <Box
             sx={{
@@ -101,6 +110,15 @@ const CreateForm = ({
                                     </InputAdornment>
                                 ),
                             },
+                        }}
+                    />
+                    <AppSelect
+                        label="権限"
+                        value={isSuperAdmin ? permission : "0"}
+                        options={permissionOptions}
+                        disabled={!isSuperAdmin}
+                        onChange={(event) => {
+                            setPermission(event.target.value);
                         }}
                     />
                     <AppButton

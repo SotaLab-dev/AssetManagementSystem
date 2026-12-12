@@ -11,7 +11,8 @@ const useAccountForm = (initialValue?: {
     const [newPassword, setNewPassword] = useState("");
     const [newPasswordReinput, setNewPasswordReinput] = useState("");
     const [currentPassword, setCurrentPassword] = useState("");
-    // const [rememberMe, setRememberMe] = useState(false);
+    const [permission, setPermission] = useState<string>("");
+    const [rememberMe, setRememberMe] = useState(false);
 
     useEffect(() => {
         if (!initialValue) return;
@@ -36,8 +37,10 @@ const useAccountForm = (initialValue?: {
         setNewPasswordReinput,
         currentPassword,
         setCurrentPassword,
-        // rememberMe,
-        // setRememberMe,
+        permission,
+        setPermission,
+        rememberMe,
+        setRememberMe,
     }
 }
 export default useAccountForm;

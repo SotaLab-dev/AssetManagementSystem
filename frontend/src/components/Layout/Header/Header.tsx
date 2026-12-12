@@ -5,6 +5,9 @@ import { AppMode } from "../../../types/AppMode";
 import { Info } from "@mui/icons-material";
 import { useState } from "react";
 import InfoList from "../../common/MenuList/InfoList";
+import { Messages } from "../../../constants/Messages";
+import { getPermissionLabel } from "../../../constants/Permission";
+import { useAuthStore } from "../../../stores/authStore";
 
 type HeaderProps = {
     mode: AppMode;
@@ -24,6 +27,8 @@ const Header = ({ mode, sidebarOpen, onMenuClick }: HeaderProps) => {
         setAnchorEl(null);
     };
     const sidebarWidth = mode === AppMode.MAIN && sidebarOpen ? DRAWER_WIDTH : 0;
+
+    const user = useAuthStore((s) => s.user);
 
     return (
         <AppBar
@@ -51,8 +56,13 @@ const Header = ({ mode, sidebarOpen, onMenuClick }: HeaderProps) => {
                             flexGrow: 1
                         }}
                     >
-                        Asset Management System
+                        {Messages.appName}
                     </Typography>
+                    {user && (
+                        <Typography variant="body2" sx={{ mr: 1 }}>
+                            {user.accountName}（{getPermissionLabel(user.permissionId)}）
+                        </Typography>
+                    )}
                     <IconButton onClick={handleClick}>
                         <Info />
                     </IconButton>
@@ -85,7 +95,7 @@ const Header = ({ mode, sidebarOpen, onMenuClick }: HeaderProps) => {
             {mode === AppMode.LOGIN && (
                 <Toolbar>
                     <Typography variant="h6">
-                        Asset Management System
+                        {Messages.appName}
                     </Typography>
                 </Toolbar>
             )}

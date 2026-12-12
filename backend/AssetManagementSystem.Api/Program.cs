@@ -20,8 +20,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 var jwtSettings = builder.Configuration.GetSection("Jwt");
 var key = Encoding.UTF8.GetBytes(jwtSettings["Key"]!);
 
-// TokenValidationParameters を DI に登録（Singleton）
-builder.Services.AddSingleton<TokenValidationParameters>(new TokenValidationParameters
+// 検証パラメータを1つ作り、JwtService と AddJwtBearer の両方で共有する
+var tokenValidationParameters = new TokenValidationParameters
 {
     ValidateIssuer = true,
     ValidateAudience = true,
@@ -30,7 +30,11 @@ builder.Services.AddSingleton<TokenValidationParameters>(new TokenValidationPara
     ValidIssuer = jwtSettings["Issuer"],
     ValidAudience = jwtSettings["Audience"],
     IssuerSigningKey = new SymmetricSecurityKey(key)
-});
+};
+
+
+// TokenValidationParameters を DI に登録（Singleton）
+builder.Services.AddSingleton(tokenValidationParameters);
 
 // JwtService（TokenValidationParameters を使う）
 builder.Services.AddScoped<JwtService>();
@@ -43,7 +47,8 @@ builder.Services.AddAuthentication(options =>
 })
 .AddJwtBearer(options =>
 {
-    // TokenValidationParameters は DI から自動で解決されるので設定不要
+    // これが無いと署名キーが未設定のまま検証されて、常に 401 になる
+    options.TokenValidationParameters = tokenValidationParameters;
 
     options.Events = new JwtBearerEvents
     {
@@ -95,6 +100,11 @@ using (var scope = app.Services.CreateScope())
 {
     var syncService = scope.ServiceProvider.GetRequiredService<PermissionSyncService>();
     await syncService.SyncAsync();
+
+    if (app.Environment.IsDevelopment())
+    {
+        await DbSeeder.SeedInitialSuperAdminAsync(scope.ServiceProvider, app.Configuration);
+    }
 }
 
 app.UseRouting();

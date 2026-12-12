@@ -13,27 +13,19 @@ namespace AssetManagementSystem.Api.Services
             _validationParams = validationParams;
         }
 
-        public string ValidateAndGetUserId(string token)
+        public (string userId, string accountName) ValidateAndGetUserId(string token)
         {
             var handler = new JwtSecurityTokenHandler();
 
-            var principal = handler.ValidateToken(token, _validationParams, out var validatedToken);
+            var principal = handler.ValidateToken(token, _validationParams, out _);
 
-            var userId = principal.FindFirstValue("userId");
+            var userId = principal.FindFirstValue("userId")
+                ?? throw new SecurityTokenException("UserId not found in token");
 
-            var accountName = principal.FindFirstValue("accountName");
+            var accountName = principal.FindFirstValue("accountName")
+                ?? throw new SecurityTokenException("AccountName not found in token");
 
-            if (userId == null)
-            {
-                throw new SecurityTokenException("UserId not found in token");
-            }
-
-            if(accountName == null)
-            {
-                throw new SecurityTokenException("AccountName not found in token");
-            }
-
-            return userId;
+            return (userId, accountName);
         }
     }
 }
