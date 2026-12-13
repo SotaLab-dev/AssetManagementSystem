@@ -128,7 +128,7 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
       <CardContent>
         <Stack spacing={3}>
           <AppTextField
-            label="備品名"
+            label={Messages.assetForm.assetName}
             value={assetName}
             error={!!errors.assetName}
             helperText={errors.assetName}
@@ -143,7 +143,7 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
           />
 
           <AppSelect
-            label="カテゴリ"
+            label={Messages.assetForm.assetCategory}
             value={assetCategory}
             error={!!errors.assetCategory}
             helperText={errors.assetCategory}
@@ -154,7 +154,7 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
           />
 
           <AppSelect
-            label="状態"
+            label={Messages.assetForm.assetStatus}
             value={assetStatus}
             options={assetStatusOptions}
             onChange={(event) => {
@@ -164,7 +164,7 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
 
           {mode == AssetMode.EDIT && (
             <AppTextField
-              label="管理番号"
+              label={Messages.assetForm.managementNumber}
               value={managementNumber}
               disabled
               error={!!errors.managementNumber}
@@ -178,7 +178,7 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
           )}
 
           <AppTextField
-            label="購入日"
+            label={Messages.assetForm.purchaseDate}
             type="date"
             value={purchaseDate ?? ""}
             onChange={(event) => {
@@ -189,7 +189,7 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
           />
 
           <AppTextField
-            label="備考"
+            label={Messages.assetForm.remarks}
             value={remarks}
             error={!!errors.remarks}
             helperText={errors.remarks}
@@ -211,11 +211,11 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
             }}
           >
             <AppButton variant="contained" onClick={handleSave}>
-              保存
+              Messages.buttonName.save
             </AppButton>
 
             <AppButton variant="outlined" onClick={onCancel}>
-              キャンセル
+              Messages.buttonName.cancel
             </AppButton>
           </Stack>
         </Stack>

@@ -5,6 +5,7 @@ import useAccountForm from "./hooks/useAccountForm";
 import usePasswordVisibility from "./hooks/usePasswordVisibility";
 import { useEffect, useState } from "react";
 import api from "../../services/api/axios";
+import { Messages } from "../../constants/Messages";
 
 type InitialValue = {
   userId: string;
@@ -109,8 +110,8 @@ const AccountEdit = () => {
   return (
     <AccountForm
       mode="EDIT"
-      title="アカウント編集"
-      onSubmitButtonName="更新"
+      title={Messages.pageTitle.accountEdit}
+      onSubmitButtonName={Messages.buttonName.update}
       accountEdit={{
         userId,
         accountName,

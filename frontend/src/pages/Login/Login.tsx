@@ -1,3 +1,4 @@
+import { Messages } from "../../constants/Messages";
 import AccountForm from "./components/AccountForm";
 import useAccountForm from "./hooks/useAccountForm";
 import useAuth from "./hooks/useAuth";
@@ -20,8 +21,8 @@ const Login = () => {
   return (
     <AccountForm
       mode="LOGIN"
-      title="ログイン"
-      onSubmitButtonName="ログイン"
+      title={Messages.pageTitle.login}
+      onSubmitButtonName={Messages.login.loginButton}
       login={{
         userId,
         setUserId,

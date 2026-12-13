@@ -16,6 +16,7 @@ import {
 } from "../../../constants/Permission";
 import AppSelect from "../../../components/ui/AppSelect";
 import { useAuthStore } from "../../../stores/authStore";
+import { Messages } from "../../../constants/Messages";
 
 const CreateForm = ({
   userId,
@@ -61,20 +62,20 @@ const CreateForm = ({
             {title}
           </Typography>
           <AppTextField
-            label="ユーザーID"
+            label={Messages.accountCreate.userId}
             value={userId}
             onChange={(event) => setUserId(event.target.value)}
           />
           <AppTextField
-            label="アカウント名"
+            label={Messages.accountCreate.username}
             value={accountName}
             onChange={(event) => setAccountName(event.target.value)}
           />
           <AppTextField
-            label="パスワード"
+            label={Messages.accountCreate.password}
             type={showPassword ? "text" : "password"}
             onChange={(event) => setPassword(event.target.value)}
-            placeholder="パスワード"
+            placeholder={Messages.accountCreate.password}
             value={password}
             autoComplete="off"
             slotProps={{
@@ -90,10 +91,10 @@ const CreateForm = ({
             }}
           />
           <AppTextField
-            label="パスワード再入力"
+            label={Messages.accountCreate.confirmPassword}
             type={showPasswordReinput ? "text" : "password"}
             onChange={(event) => setPasswordReinput(event.target.value)}
-            placeholder="パスワード再入力"
+            placeholder={Messages.accountCreate.confirmPassword}
             value={passwordReinput}
             autoComplete="off" // ブラウザのオートコンプリート機能を無効化
             slotProps={{
@@ -109,7 +110,7 @@ const CreateForm = ({
             }}
           />
           <AppSelect
-            label="権限"
+            label={Messages.accountCreate.permission}
             value={isSuperAdmin ? permission : "0"}
             options={permissionOptions}
             disabled={!isSuperAdmin}
@@ -118,7 +119,7 @@ const CreateForm = ({
             }}
           />
           <AppButton fullWidth onClick={onCancel}>
-            キャンセル
+            {Messages.buttonName.cancel}
           </AppButton>
           {/*
                         <FormControlLabel

@@ -1,4 +1,5 @@
 import Chip from "@mui/material/Chip";
+import { Messages } from "../../constants/Messages";
 
 type StatusChipProps = {
   status: string;
@@ -6,13 +7,13 @@ type StatusChipProps = {
 
 const StatusChip = ({ status }: StatusChipProps) => {
   switch (status) {
-    case "利用中":
+    case Messages.statusChip.use:
       return <Chip label={status} color="success" size="small" />;
 
-    case "貸出中":
+    case Messages.statusChip.lend:
       return <Chip label={status} color="primary" size="small" />;
 
-    case "故障中":
+    case Messages.statusChip.broken:
       return <Chip label={status} color="error" size="small" />;
   }
 };

@@ -24,6 +24,7 @@ import { useNavigate } from "react-router-dom";
 
 import StatusChip from "../../components/common/StatusChip";
 import type { AssetItem } from "../../types/Asset";
+import { Messages } from "../../constants/Messages";
 
 type AssetTableProps = {
   assets: AssetItem[];
@@ -104,12 +105,12 @@ const AssetTable = ({
                   backgroundColor: "background.paper",
                 }}
               >
-                ID
+                {Messages.assetTable.id}
               </TableCell>
-              <TableCell>備品名</TableCell>
-              <TableCell>カテゴリ</TableCell>
-              <TableCell>状態</TableCell>
-              <TableCell align="center">操作</TableCell>
+              <TableCell>{Messages.assetTable.assetName}</TableCell>
+              <TableCell>{Messages.assetTable.assetCategory}</TableCell>
+              <TableCell>{Messages.assetTable.assetStatus}</TableCell>
+              <TableCell align="center">{Messages.assetTable.operation}</TableCell>
             </TableRow>
           </TableHead>
 
@@ -117,7 +118,7 @@ const AssetTable = ({
             {assets.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} align="center">
-                  データがありません。
+                  {Messages.assetTable.noDataMessage}
                 </TableCell>
               </TableRow>
             ) : (
@@ -179,10 +180,10 @@ const AssetTable = ({
 
       {deleteSuccess && (
         <Dialog open={informationDialogOpen} onClose={onDeleteDialogClose}>
-          <DialogTitle>削除</DialogTitle>
-          <DialogContent>削除が完了しました。</DialogContent>
+          <DialogTitle>{Messages.ConfirmDialog.assetDeleteInformation.title}</DialogTitle>
+          <DialogContent>{Messages.ConfirmDialog.assetDeleteInformation.message}</DialogContent>
           <DialogActions>
-            <Button onClick={onDeleteDialogClose}>閉じる</Button>
+            <Button onClick={onDeleteDialogClose}>{Messages.buttonName.close}</Button>
           </DialogActions>
         </Dialog>
       )}

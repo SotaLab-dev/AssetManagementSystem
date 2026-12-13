@@ -6,6 +6,7 @@ import useAccountForm from "./hooks/useAccountForm";
 import usePasswordVisibility from "./hooks/usePasswordVisibility";
 import { useAuthStore } from "../../stores/authStore";
 import { PERMISSION_SUPER_ADMIN } from "../../constants/Permission";
+import { Messages } from "../../constants/Messages";
 
 const AccountCreate = () => {
   const {
@@ -79,8 +80,8 @@ const AccountCreate = () => {
   return (
     <AccountForm
       mode="CREATE"
-      title="アカウント登録"
-      onSubmitButtonName="登録"
+      title={Messages.pageTitle.accountCreate}
+      onSubmitButtonName={Messages.buttonName.create}
       accountCreate={{
         userId,
         setUserId,

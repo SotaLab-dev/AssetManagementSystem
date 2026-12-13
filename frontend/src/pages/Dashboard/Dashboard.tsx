@@ -11,17 +11,18 @@ import {
 } from "@mui/material";
 
 import { dashboardSummary, notices, recentAssets } from "../../mocks/dashboard";
+import { Messages } from "../../constants/Messages";
 
 const Dashboard = () => {
   return (
     <Stack spacing={4}>
-      <Typography variant="h4">ダッシュボード</Typography>
+      <Typography variant="h4">{Messages.pageTitle.dashboard}</Typography>
 
       <Grid container spacing={3}>
         <Grid size={{ xs: 12, md: 3 }}>
           <Card>
             <CardContent>
-              <Typography color="text.secondary">備品数</Typography>
+              <Typography color="text.secondary">{Messages.dashboard.assetCount}</Typography>
 
               <Typography variant="h4">
                 {dashboardSummary.assetCount}
@@ -33,7 +34,7 @@ const Dashboard = () => {
         <Grid size={{ xs: 12, md: 3 }}>
           <Card>
             <CardContent>
-              <Typography color="text.secondary">ユーザー数</Typography>
+              <Typography color="text.secondary">{Messages.dashboard.userCount}</Typography>
 
               <Typography variant="h4">{dashboardSummary.userCount}</Typography>
             </CardContent>
@@ -43,7 +44,7 @@ const Dashboard = () => {
         <Grid size={{ xs: 12, md: 3 }}>
           <Card>
             <CardContent>
-              <Typography color="text.secondary">貸出中</Typography>
+              <Typography color="text.secondary">{Messages.dashboard.lendingCount}</Typography>
 
               <Typography variant="h4">
                 {dashboardSummary.lendingCount}
@@ -55,7 +56,7 @@ const Dashboard = () => {
         <Grid size={{ xs: 12, md: 3 }}>
           <Card>
             <CardContent>
-              <Typography color="text.secondary">故障中</Typography>
+              <Typography color="text.secondary">{Messages.dashboard.brokenCount}</Typography>
 
               <Typography variant="h4">
                 {dashboardSummary.brokenCount}
@@ -69,7 +70,7 @@ const Dashboard = () => {
         <Grid size={{ xs: 12, md: 6 }}>
           <Paper sx={{ p: 2 }}>
             <Typography variant="h6" gutterBottom>
-              最近登録された備品
+              {Messages.dashboard.recentAssets}
             </Typography>
 
             <List>
@@ -88,7 +89,7 @@ const Dashboard = () => {
         <Grid size={{ xs: 12, md: 6 }}>
           <Paper sx={{ p: 2 }}>
             <Typography variant="h6" gutterBottom>
-              お知らせ
+              {Messages.dashboard.notices}
             </Typography>
 
             <List>

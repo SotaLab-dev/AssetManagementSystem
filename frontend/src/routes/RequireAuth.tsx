@@ -2,6 +2,7 @@ import { Navigate } from "react-router-dom";
 import { useEffect, useState, type ReactNode } from "react";
 import api from "../services/api/axios";
 import { useAuthStore } from "../stores/authStore";
+import { Messages } from "../constants/Messages";
 
 type RequireAuthProps = {
   children: ReactNode;
@@ -30,7 +31,7 @@ export const RequireAuth = ({ children }: RequireAuthProps) => {
   }, [setUser]);
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div>{Messages.Loading.loading}</div>;
   }
 
   if (!authorized) {

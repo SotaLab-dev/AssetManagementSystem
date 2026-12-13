@@ -18,6 +18,7 @@ import AppButton from "../../components/ui/AppButton";
 import { useConfirmDialog } from "../../components/common/ConfirmDialog/ConfirmDialog";
 import { useEffect } from "react";
 import type { GetAccountInfo } from "../../types/AccountForm";
+import { Messages } from "../../constants/Messages";
 
 export const AccountManage = () => {
   const {
@@ -37,7 +38,7 @@ export const AccountManage = () => {
   const onClickDelete = async (target: GetAccountInfo) => {
     try {
       showConfirm({
-        title: "削除確認",
+        title: Messages.ConfirmDialog.accountDelete.title,
         message: `${target.accountName}を削除しますがよろしいですか？`,
         onOk: async () => await handleAccountDelete(target.accountId),
       });
@@ -62,7 +63,7 @@ export const AccountManage = () => {
       }}
     >
       <Typography variant="h5" align="center">
-        アカウント一覧
+        {Messages.pageTitle.accountManage}
       </Typography>
       <TableContainer>
         <Table stickyHeader>
@@ -71,22 +72,22 @@ export const AccountManage = () => {
               <TableCell padding="checkbox">
                 <Checkbox checked={false} indeterminate={false} disabled />
               </TableCell>
-              <TableCell>ユーザーID</TableCell>
-              <TableCell>アカウント名</TableCell>
-              <TableCell>操作</TableCell>
+              <TableCell>{Messages.accountList.userId}</TableCell>
+              <TableCell>{Messages.accountList.accountName}</TableCell>
+              <TableCell>{Messages.accountList.operation}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {accountList === undefined ? (
               <TableRow>
                 <TableCell colSpan={4} align="center">
-                  読み込み中...
+                  {Messages.Loading.loading}
                 </TableCell>
               </TableRow>
             ) : accountList?.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={4} align="center">
-                  アカウントがありません。
+                  {Messages.accountList.noDataMessage}
                 </TableCell>
               </TableRow>
             ) : (
@@ -138,7 +139,7 @@ export const AccountManage = () => {
             onClickDelete(target);
           }}
         >
-          アカウント削除
+          {Messages.accountList.deleteButton}
         </AppButton>
         <AppButton
           onClick={() => {
@@ -153,10 +154,10 @@ export const AccountManage = () => {
             navigate(`/account/edit/${selectedAccount}`);
           }}
         >
-          アカウント編集
+          {Messages.accountList.editButton}
         </AppButton>
         <AppButton onClick={() => navigate(RoutePath.accountSetting)}>
-          アカウント登録
+          {Messages.accountList.createButton}
         </AppButton>
       </Box>
     </Box>

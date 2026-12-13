@@ -4,6 +4,7 @@ import AppButton from "../../components/ui/AppButton";
 import { useNavigate } from "react-router-dom";
 
 import RoutePath from "../../constants/Routes";
+import { Messages } from "../../constants/Messages";
 
 const AssetToolbar = () => {
   const navigate = useNavigate();
@@ -16,10 +17,10 @@ const AssetToolbar = () => {
         mb: 3,
       }}
     >
-      <Typography variant="h4">備品管理</Typography>
+      <Typography variant="h4">{Messages.pageTitle.asset}</Typography>
 
       <AppButton onClick={() => navigate(RoutePath.assetCreate)}>
-        新規登録
+        {Messages.buttonName.newCreate}
       </AppButton>
     </Box>
   );

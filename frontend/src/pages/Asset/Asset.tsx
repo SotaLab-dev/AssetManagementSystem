@@ -16,6 +16,7 @@ import { useAssetList } from "./hooks/useAssetList";
 import AppButton from "../../components/ui/AppButton";
 import AppSelect from "../../components/ui/AppSelect";
 import { assetStatusOptions } from "../../constants/Asset";
+import { Messages } from "../../constants/Messages";
 
 const Asset = () => {
   const {
@@ -73,7 +74,7 @@ const Asset = () => {
           disabled={selectedAssetIds.length === 0}
           onClick={handleOpenStatusDialog}
         >
-          状態を変更
+          {Messages.buttonName.changeStatus}
         </AppButton>
         <AppButton
           variant="outlined"
@@ -81,7 +82,7 @@ const Asset = () => {
           disabled={selectedAssetIds.length === 0}
           onClick={() => setConfirmDialogOpen(true)}
         >
-          選択した備品を削除
+          {Messages.buttonName.bulkDelete}
         </AppButton>
       </Stack>
 
@@ -89,14 +90,14 @@ const Asset = () => {
         open={confirmDialogOpen}
         onClose={handleBulkDeleteConfirmDialogClose}
       >
-        <DialogTitle>削除確認</DialogTitle>
+        <DialogTitle>{Messages.ConfirmDialog.assetDelete.title}</DialogTitle>
         <DialogContent>
           {selectedAssetIds.length}件の備品を削除してもよろしいですか？
         </DialogContent>
         <DialogActions>
           <Button onClick={handleBulkDeleteConfirmDialogClose}>閉じる</Button>
           <Button onClick={handleBulkDelete} color="error" autoFocus>
-            削除
+            {Messages.buttonName.delete}
           </Button>
         </DialogActions>
       </Dialog>
@@ -105,13 +106,15 @@ const Asset = () => {
         open={informationBulkDialogOpen}
         onClose={handleBulkDeleteInformationDialogClose}
       >
-        <DialogTitle>削除完了</DialogTitle>
+        <DialogTitle>
+          {Messages.ConfirmDialog.assetDeleteInformation.title}
+        </DialogTitle>
         <DialogContent>
           {selectedAssetIds.length}件の削除が完了しました。
         </DialogContent>
         <DialogActions>
           <Button onClick={handleBulkDeleteInformationDialogClose}>
-            閉じる
+            {Messages.buttonName.close}
           </Button>
         </DialogActions>
       </Dialog>
@@ -146,7 +149,7 @@ const Asset = () => {
         fullWidth
         maxWidth="sm"
       >
-        <DialogTitle>状態を変更</DialogTitle>
+        <DialogTitle>{Messages.buttonName.changeStatus}</DialogTitle>
 
         <DialogContent
           sx={{
@@ -157,7 +160,7 @@ const Asset = () => {
           }}
         >
           <AppSelect
-            label="状態"
+            label={Messages.assetForm.assetStatus}
             value={bulkStatus}
             options={assetStatusOptions}
             onChange={(event) => {
@@ -168,11 +171,11 @@ const Asset = () => {
 
         <DialogActions>
           <AppButton variant="outlined" onClick={handleCloseStatusDialog}>
-            キャンセル
+            {Messages.buttonName.cancel}
           </AppButton>
 
           <AppButton variant="outlined" onClick={handleBulkStatusChange}>
-            変更
+            {Messages.buttonName.change}
           </AppButton>
         </DialogActions>
       </Dialog>

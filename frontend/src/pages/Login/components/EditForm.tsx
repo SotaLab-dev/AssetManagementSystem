@@ -10,6 +10,7 @@ import AppTextField from "../../../components/ui/AppTextField";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import AppButton from "../../../components/ui/AppButton";
 import type { AccountEditProps } from "../../../types/AccountForm";
+import { Messages } from "../../../constants/Messages";
 
 const EditForm = ({
   userId,
@@ -53,16 +54,16 @@ const EditForm = ({
             {title}
           </Typography>
 
-          <AppTextField label="ユーザーID" value={userId} disabled />
+          <AppTextField label={Messages.accountEdit.userId} value={userId} disabled />
           <AppTextField
-            label="アカウント名"
+            label={Messages.accountEdit.username}
             value={accountName}
             onChange={(event) => setAccountName(event.target.value)}
           />
           <AppTextField
-            label="現在のパスワード"
+            label={Messages.accountEdit.currentPassword}
             type={showCurrentPassword ? "text" : "password"}
-            placeholder="現在のパスワード"
+            placeholder={Messages.accountEdit.currentPassword}
             value={currentPassword}
             onChange={(event) => setCurrentPassword(event.target.value)}
             autoComplete="off" // ブラウザのオートコンプリート機能を無効化
@@ -79,10 +80,10 @@ const EditForm = ({
             }}
           />
           <AppTextField
-            label="新しいパスワード"
+            label={Messages.accountEdit.newPassword}
             type={showNewPassword ? "text" : "password"}
             onChange={(event) => setNewPassword(event.target.value)}
-            placeholder="新しいパスワード"
+            placeholder={Messages.accountEdit.newPassword}
             value={newPassword}
             autoComplete="off" // ブラウザのオートコンプリート機能を無効化
             slotProps={{
@@ -98,10 +99,10 @@ const EditForm = ({
             }}
           />
           <AppTextField
-            label="新しいパスワード確認用"
+            label={Messages.accountEdit.newPasswordReinput}
             type={showNewPasswordReinput ? "text" : "password"}
             onChange={(event) => setNewPasswordReinput(event.target.value)}
-            placeholder="新しいパスワード確認用"
+            placeholder={Messages.accountEdit.newPasswordReinput}
             value={newPasswordReinput}
             autoComplete="off" // ブラウザのオートコンプリート機能を無効化
             slotProps={{
@@ -121,7 +122,7 @@ const EditForm = ({
             }}
           />
           <AppButton fullWidth onClick={onCancel}>
-            キャンセル
+            {Messages.buttonName.cancel}
           </AppButton>
           <AppButton fullWidth onClick={() => onUpdate()}>
             {onSubmitButtonName}

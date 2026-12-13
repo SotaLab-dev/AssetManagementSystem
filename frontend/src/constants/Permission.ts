@@ -1,25 +1,26 @@
 import type { SelectOption } from "../components/ui/AppSelect";
+import { Messages } from "./Messages";
 
 export const permissionOptions: SelectOption[] = [
   {
-    value: "0",
-    label: "閲覧",
+    value: Messages.permissionOptions.view.value,
+    label: Messages.permissionOptions.view.label,
   },
   {
-    value: "1",
-    label: "一般",
+    value: Messages.permissionOptions.general.value,
+    label: Messages.permissionOptions.general.label,
   },
   {
-    value: "2",
-    label: "マネージャー",
+    value: Messages.permissionOptions.manager.value,
+    label: Messages.permissionOptions.manager.label,
   },
   {
-    value: "3",
-    label: "管理者",
+    value: Messages.permissionOptions.admin.value,
+    label: Messages.permissionOptions.admin.label,
   },
   {
-    value: "4",
-    label: "システム管理者",
+    value: Messages.permissionOptions.superAdmin.value,
+    label: Messages.permissionOptions.superAdmin.label,
   },
 ];
 

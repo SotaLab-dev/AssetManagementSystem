@@ -1,3 +1,4 @@
+import { Messages } from "../../../constants/Messages";
 import { useDialog } from "../../../contexts/DialogProvider";
 import { Button } from "@mui/material";
 
@@ -15,7 +16,7 @@ export const useConfirmDialog = () => {
       content: <div>{message}</div>,
       actions: (
         <>
-          <Button onClick={closeDialog}>キャンセル</Button>
+          <Button onClick={closeDialog}>{Messages.buttonName.cancel}</Button>
           <Button
             onClick={async () => {
               await onOk();
@@ -23,7 +24,7 @@ export const useConfirmDialog = () => {
             }}
             variant="contained"
           >
-            OK
+            {Messages.buttonName.ok}
           </Button>
         </>
       ),

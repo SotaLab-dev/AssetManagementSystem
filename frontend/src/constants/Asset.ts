@@ -1,32 +1,33 @@
 import type { SelectOption } from "../components/ui/AppSelect";
+import { Messages } from "./Messages";
 
 export const assetCategoryOptions: SelectOption[] = [
   {
-    value: "PC",
-    label: "PC",
+    value: Messages.assetCategoryOptions.pc.value,
+    label: Messages.assetCategoryOptions.pc.label,
   },
   {
-    value: "モニター",
-    label: "モニター",
+    value: Messages.assetCategoryOptions.monitor.value,
+    label: Messages.assetCategoryOptions.monitor.label,
   },
   {
-    value: "スマートフォン",
-    label: "スマートフォン",
+    value: Messages.assetCategoryOptions.smartphone.value,
+    label: Messages.assetCategoryOptions.smartphone.label,
   },
 ];
 
 export const assetStatusOptions: SelectOption[] = [
   {
-    value: "利用中",
-    label: "利用中",
+    value: Messages.assetStatusOptions.use.value,
+    label: Messages.assetStatusOptions.use.label,
   },
   {
-    value: "貸出中",
-    label: "貸出中",
+    value: Messages.assetStatusOptions.lend.value,
+    label: Messages.assetStatusOptions.lend.label,
   },
   {
-    value: "故障中",
-    label: "故障中",
+    value: Messages.assetStatusOptions.broken.value,
+    label: Messages.assetStatusOptions.broken.label,
   },
 ];
 

@@ -15,6 +15,7 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import { DRAWER_WIDTH } from "../../../constants/Layout";
 import { useNavigate } from "react-router-dom";
 import RoutePath from "../../../constants/Routes";
+import { Messages } from "../../../constants/Messages";
 
 type SidebarProps = {
   open: boolean;
@@ -90,7 +91,7 @@ const Sidebar = ({ open, onMenuClick }: SidebarProps) => {
               px: 2,
             }}
           >
-            Dashboard
+            {Messages.sidebar.dashboard}
           </Typography>
         )}
       </Box>

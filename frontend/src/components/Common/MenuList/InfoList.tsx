@@ -4,6 +4,7 @@ import useAuth from "../../../pages/Login/hooks/useAuth";
 import { useConfirmDialog } from "../ConfirmDialog/ConfirmDialog";
 import { useNavigate } from "react-router-dom";
 import RoutePath from "../../../constants/Routes";
+import { Messages } from "../../../constants/Messages";
 
 const InfoList = () => {
   const navigate = useNavigate();
@@ -14,8 +15,8 @@ const InfoList = () => {
 
   const onClickLogout = () => {
     showConfirm({
-      title: "ログアウト確認",
-      message: "ログアウトしますがよろしいですか？",
+      title: Messages.ConfirmDialog.logout.titile,
+      message: Messages.ConfirmDialog.logout.message,
       onOk: () => {
         // ログアウト処理
         handleLogout();
@@ -38,8 +39,10 @@ const InfoList = () => {
         gap: 2,
       }}
     >
-      <AppButton onClick={AccountNavigate}>アカウント管理</AppButton>
-      <AppButton onClick={onClickLogout}>ログアウト</AppButton>
+      <AppButton onClick={AccountNavigate}>
+        {Messages.UserMenu.accountManage}
+      </AppButton>
+      <AppButton onClick={onClickLogout}>{Messages.UserMenu.logout}</AppButton>
     </Card>
   );
 };

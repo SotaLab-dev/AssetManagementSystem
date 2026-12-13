@@ -14,6 +14,7 @@ import {
   assetStatusSearchOptions,
 } from "../../constants/Asset";
 import { type AssetLayoutContext } from "../../types/Asset";
+import { Messages } from "../../constants/Messages";
 
 type AssetSearchProps = {
   onSearch: () => void;
@@ -27,12 +28,12 @@ const AssetSearch = ({ onSearch, onReset }: AssetSearchProps) => {
   return (
     <Paper sx={{ p: 3 }}>
       <Stack spacing={3}>
-        <Typography variant="h6">検索条件</Typography>
+        <Typography variant="h6">{Messages.assetSearchCondition.searchConditionTitle}</Typography>
 
         <Grid container spacing={2}>
           <Grid size={{ xs: 12, md: 4 }}>
             <AppTextField
-              label="備品名"
+              label={Messages.assetSearchCondition.assetName}
               value={searchCondition.assetName}
               onChange={(event) => {
                 setSearchCondition((prev) => ({
@@ -45,7 +46,7 @@ const AssetSearch = ({ onSearch, onReset }: AssetSearchProps) => {
 
           <Grid size={{ xs: 12, md: 4 }}>
             <AppSelect
-              label="カテゴリ"
+              label={Messages.assetSearchCondition.assetCategory}
               value={searchCondition.category}
               options={assetCategorySearchOptions}
               onChange={(event) => {
@@ -59,7 +60,7 @@ const AssetSearch = ({ onSearch, onReset }: AssetSearchProps) => {
 
           <Grid size={{ xs: 12, md: 4 }}>
             <AppSelect
-              label="状態"
+              label={Messages.assetSearchCondition.assetStatus}
               value={searchCondition.status}
               options={assetStatusSearchOptions}
               onChange={(event) => {
@@ -81,7 +82,7 @@ const AssetSearch = ({ onSearch, onReset }: AssetSearchProps) => {
           }}
         >
           <AppButton startIcon={<SearchIcon />} onClick={onSearch}>
-            検索
+            {Messages.assetSearchCondition.searchButtonName}
           </AppButton>
 
           <AppButton
@@ -89,7 +90,7 @@ const AssetSearch = ({ onSearch, onReset }: AssetSearchProps) => {
             startIcon={<RefreshIcon />}
             onClick={onReset}
           >
-            リセット
+            {Messages.assetSearchCondition.resetButtonName}
           </AppButton>
         </Box>
       </Stack>

@@ -1,4 +1,5 @@
 import { Box, Typography } from "@mui/material";
+import { Messages } from "../../../constants/Messages";
 
 const Footer = () => {
   return (
@@ -9,7 +10,7 @@ const Footer = () => {
         textAlign: "center",
       }}
     >
-      <Typography variant="body2">©2026 Asset Management System</Typography>
+      <Typography variant="body2">{Messages.footer.footerText}</Typography>
     </Box>
   );
 };
