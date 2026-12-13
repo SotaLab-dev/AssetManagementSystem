@@ -110,7 +110,9 @@ const AssetTable = ({
               <TableCell>{Messages.assetTable.assetName}</TableCell>
               <TableCell>{Messages.assetTable.assetCategory}</TableCell>
               <TableCell>{Messages.assetTable.assetStatus}</TableCell>
-              <TableCell align="center">{Messages.assetTable.operation}</TableCell>
+              <TableCell align="center">
+                {Messages.assetTable.operation}
+              </TableCell>
             </TableRow>
           </TableHead>
 
@@ -180,10 +182,16 @@ const AssetTable = ({
 
       {deleteSuccess && (
         <Dialog open={informationDialogOpen} onClose={onDeleteDialogClose}>
-          <DialogTitle>{Messages.ConfirmDialog.assetDeleteInformation.title}</DialogTitle>
-          <DialogContent>{Messages.ConfirmDialog.assetDeleteInformation.message}</DialogContent>
+          <DialogTitle>
+            {Messages.ConfirmDialog.assetDeleteInformation.title}
+          </DialogTitle>
+          <DialogContent>
+            {Messages.ConfirmDialog.assetDeleteInformation.message}
+          </DialogContent>
           <DialogActions>
-            <Button onClick={onDeleteDialogClose}>{Messages.buttonName.close}</Button>
+            <Button onClick={onDeleteDialogClose}>
+              {Messages.buttonName.close}
+            </Button>
           </DialogActions>
         </Dialog>
       )}

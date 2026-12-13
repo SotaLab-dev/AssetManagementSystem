@@ -22,7 +22,9 @@ const Dashboard = () => {
         <Grid size={{ xs: 12, md: 3 }}>
           <Card>
             <CardContent>
-              <Typography color="text.secondary">{Messages.dashboard.assetCount}</Typography>
+              <Typography color="text.secondary">
+                {Messages.dashboard.assetCount}
+              </Typography>
 
               <Typography variant="h4">
                 {dashboardSummary.assetCount}
@@ -34,7 +36,9 @@ const Dashboard = () => {
         <Grid size={{ xs: 12, md: 3 }}>
           <Card>
             <CardContent>
-              <Typography color="text.secondary">{Messages.dashboard.userCount}</Typography>
+              <Typography color="text.secondary">
+                {Messages.dashboard.userCount}
+              </Typography>
 
               <Typography variant="h4">{dashboardSummary.userCount}</Typography>
             </CardContent>
@@ -44,7 +48,9 @@ const Dashboard = () => {
         <Grid size={{ xs: 12, md: 3 }}>
           <Card>
             <CardContent>
-              <Typography color="text.secondary">{Messages.dashboard.lendingCount}</Typography>
+              <Typography color="text.secondary">
+                {Messages.dashboard.lendingCount}
+              </Typography>
 
               <Typography variant="h4">
                 {dashboardSummary.lendingCount}
@@ -56,7 +62,9 @@ const Dashboard = () => {
         <Grid size={{ xs: 12, md: 3 }}>
           <Card>
             <CardContent>
-              <Typography color="text.secondary">{Messages.dashboard.brokenCount}</Typography>
+              <Typography color="text.secondary">
+                {Messages.dashboard.brokenCount}
+              </Typography>
 
               <Typography variant="h4">
                 {dashboardSummary.brokenCount}

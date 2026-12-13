@@ -28,7 +28,9 @@ const AssetSearch = ({ onSearch, onReset }: AssetSearchProps) => {
   return (
     <Paper sx={{ p: 3 }}>
       <Stack spacing={3}>
-        <Typography variant="h6">{Messages.assetSearchCondition.searchConditionTitle}</Typography>
+        <Typography variant="h6">
+          {Messages.assetSearchCondition.searchConditionTitle}
+        </Typography>
 
         <Grid container spacing={2}>
           <Grid size={{ xs: 12, md: 4 }}>

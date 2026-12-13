@@ -54,7 +54,11 @@ const EditForm = ({
             {title}
           </Typography>
 
-          <AppTextField label={Messages.accountEdit.userId} value={userId} disabled />
+          <AppTextField
+            label={Messages.accountEdit.userId}
+            value={userId}
+            disabled
+          />
           <AppTextField
             label={Messages.accountEdit.username}
             value={accountName}

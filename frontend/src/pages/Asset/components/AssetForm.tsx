@@ -54,7 +54,8 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
         key: "assetName",
         value: assetName,
         validators: [
-          (v) => required(v, Messages.validationMessages.assetName.requiredMessage),
+          (v) =>
+            required(v, Messages.validationMessages.assetName.requiredMessage),
           (v) =>
             maxLength(
               v,
@@ -67,7 +68,11 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
         key: "assetCategory",
         value: assetCategory,
         validators: [
-          (v) => required(v, Messages.validationMessages.assetCategory.requiredMessage),
+          (v) =>
+            required(
+              v,
+              Messages.validationMessages.assetCategory.requiredMessage,
+            ),
         ],
       },
       {
