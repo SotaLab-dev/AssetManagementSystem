@@ -54,12 +54,12 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
         key: "assetName",
         value: assetName,
         validators: [
-          (v) => required(v, Messages.assetName.requiredMessage),
+          (v) => required(v, Messages.validationMessages.assetName.requiredMessage),
           (v) =>
             maxLength(
               v,
               MaxValue.assetName.maxValue,
-              Messages.assetName.maxLengthMessage,
+              Messages.validationMessages.assetName.maxLengthMessage,
             ),
         ],
       },
@@ -67,7 +67,7 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
         key: "assetCategory",
         value: assetCategory,
         validators: [
-          (v) => required(v, Messages.assetCategory.requiredMessage),
+          (v) => required(v, Messages.validationMessages.assetCategory.requiredMessage),
         ],
       },
       {
@@ -78,7 +78,7 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
             maxLength(
               v,
               MaxValue.remarks.maxValue,
-              Messages.remarks.maxLengthMessage,
+              Messages.validationMessages.remarks.maxLengthMessage,
             ),
         ],
       },
