@@ -47,6 +47,28 @@ type AssetTableProps = {
   onSelectAll: () => void;
 };
 
+/**
+ * 備品一覧のテーブル部品(備品一覧画面で使用)。
+ *
+ * 備品を 1 行ずつ表示し、行ごとのチェックボックス・編集ボタン・削除ボタンと、
+ * 下部のページネーションを備える。
+ * データの取得や削除の実行は持たず、表示と操作の通知だけを担当する。
+ * 実際の処理は親(Asset 画面)から渡された関数が行う。
+ *
+ * @param props.assets                表示する備品(現在のページ分のみ)
+ * @param props.count                 検索条件に一致した備品の総件数(ページネーション用)
+ * @param props.page                  現在のページ番号(0 始まり)
+ * @param props.rowsPerPage           1 ページに表示する件数
+ * @param props.deleteSuccess         個別削除が成功したか。true のときだけ完了ダイアログを描画する
+ * @param props.informationDialogOpen 削除完了ダイアログを開いているか
+ * @param props.onPageChange          ページ移動時の処理
+ * @param props.onRowsPerPageChange   表示件数の変更時の処理
+ * @param props.onDelete              行の削除ボタン押下時の処理。対象の備品ID を渡す
+ * @param props.onDeleteDialogClose   削除完了ダイアログを閉じるときの処理
+ * @param props.selectedAssetIds      チェックされている備品の ID 一覧
+ * @param props.onSelectAsset         行のチェック切り替え時の処理。対象の備品ID を渡す
+ * @param props.onSelectAll           ヘッダーのチェック切り替え時の処理(現在のページ全件が対象)
+ */
 const AssetTable = ({
   assets,
   count,
@@ -75,15 +97,19 @@ const AssetTable = ({
       <TableContainer
         component={Paper}
         sx={{
+          // ページネーションを下に固定し、テーブル部分だけをスクロールさせる
           flex: 1,
           minHeight: 0,
           overflow: "auto",
         }}
       >
+        {/* stickyHeader: 行が多くてスクロールしても、見出し行が見えるようにする */}
         <Table stickyHeader>
           <TableHead>
             <TableRow>
               <TableCell padding="checkbox">
+                {/* 全選択の状態は、現在のページの行だけを見て決める。
+                  全員選択なら「チェック」、一部だけなら「中間(indeterminate)」にする */}
                 <Checkbox
                   checked={
                     assets.length > 0 &&
@@ -119,6 +145,7 @@ const AssetTable = ({
           <TableBody>
             {assets.length === 0 ? (
               <TableRow>
+                {/* colSpan は列数(チェック・ID・備品名・カテゴリ・状態・操作 = 6)に合わせる */}
                 <TableCell colSpan={6} align="center">
                   {Messages.assetTable.noDataMessage}
                 </TableCell>
@@ -176,10 +203,12 @@ const AssetTable = ({
         rowsPerPage={rowsPerPage}
         onRowsPerPageChange={onRowsPerPageChange}
         sx={{
+          // 縦に縮まないようにして、常にテーブルの下に表示する
           flexShrink: 0,
         }}
       />
 
+      {/* 個別削除が成功したときだけ描画する完了ダイアログ */}
       {deleteSuccess && (
         <Dialog open={informationDialogOpen} onClose={onDeleteDialogClose}>
           <DialogTitle>
