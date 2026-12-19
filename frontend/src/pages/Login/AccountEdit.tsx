@@ -11,7 +11,18 @@ type InitialValue = {
   userId: string;
   accountName: string;
 };
+
+/**
+ * アカウント編集画面。
+ *
+ * URL の accountId で指定されたアカウントの、アカウント名とパスワードを変更する。
+ * 画面の見た目は AccountForm(EDIT モード)に任せ、
+ * この画面は編集対象の取得・入力チェック・更新APIの呼び出しを担当する。
+ * ユーザーIDは変更できず、表示のみ。
+ * 更新後・キャンセル時はアカウント一覧画面へ戻る。
+ */
 const AccountEdit = () => {
+  // 編集対象のアカウントは、URL(/account/edit/:accountId)から特定する
   const { accountId } = useParams();
   const [initialValue, setInitialValue] = useState<InitialValue | null>(null);
 
@@ -21,8 +32,15 @@ const AccountEdit = () => {
     navigate(RoutePath.accountManage);
   };
 
+  /**
+   * 入力内容を確認し、問題がなければアカウント情報を更新する。
+   * 更新に成功したらアカウント一覧画面へ戻る。
+   *
+   * @param accountId 更新対象のアカウントID
+   */
   const handleLoginInfoUpdate = async (accountId: string) => {
     try {
+      // 入力チェックはAPIを呼ぶ前にフロントでも行い、不正な値で無駄な通信をしないようにする
       if (!accountName.trim()) {
         return;
       }
@@ -55,6 +73,7 @@ const AccountEdit = () => {
 
       if (!isPasswordCheck) return;
 
+      // 現在のパスワードも送るのは、本人確認のため(サーバー側で照合される)
       const request = {
         AccountName: accountName,
         currentPassword: currentPassword,
@@ -70,6 +89,7 @@ const AccountEdit = () => {
     }
   };
 
+  // 画面を開いたときに、編集対象の現在の値(ユーザーID・アカウント名)を取得して初期表示に使う
   useEffect(() => {
     if (!accountId) return;
     const fetch = async () => {
@@ -103,6 +123,7 @@ const AccountEdit = () => {
     toggleNewPasswordReinputVisibility,
   } = usePasswordVisibility();
 
+  // 取得が終わる前にフォームを表示すると、空の値が一瞬表示されてしまうため、取得完了まで待つ
   if (!initialValue) {
     return <div>Loading...</div>;
   }

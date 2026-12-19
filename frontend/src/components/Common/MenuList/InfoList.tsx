@@ -6,6 +6,12 @@ import { useNavigate } from "react-router-dom";
 import RoutePath from "../../../constants/Routes";
 import { Messages } from "../../../constants/Messages";
 
+/**
+ * ヘッダーの情報アイコンを押したときに開くメニューの中身。
+ *
+ * 「アカウント管理」(アカウント一覧画面へ移動)と「ログアウト」のボタンを縦に並べる。
+ * ログアウトは、押し間違いで操作が中断されないよう、確認ダイアログを挟んでから実行する。
+ */
 const InfoList = () => {
   const navigate = useNavigate();
 

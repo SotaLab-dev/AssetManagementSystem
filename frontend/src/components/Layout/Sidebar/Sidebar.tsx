@@ -21,8 +21,20 @@ type SidebarProps = {
   open: boolean;
   onMenuClick: () => void;
 };
+
+/**
+ * 画面左のサイドバー(メニュー)。
+ *
+ * ログイン後の画面(MainLayout)で、各画面へ移動するためのメニューを表示する。
+ * 現在のメニューは「備品管理」のみ。開閉できる。
+ *
+ * @param props.open        サイドバーを開いているか
+ * @param props.onMenuClick 閉じるボタン押下時の処理(開閉の状態は親の MainLayout が持つ)
+ */
 const Sidebar = ({ open, onMenuClick }: SidebarProps) => {
   const navigate = useNavigate();
+
+  // 閉じているときは幅を 0 にして、メインの表示領域を広く使えるようにする
   const drawerWidth = open ? DRAWER_WIDTH : 0;
 
   const handleAssetClick = () => {

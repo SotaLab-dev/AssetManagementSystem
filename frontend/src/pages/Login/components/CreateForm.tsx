@@ -18,6 +18,30 @@ import AppSelect from "../../../components/ui/AppSelect";
 import { useAuthStore } from "../../../stores/authStore";
 import { Messages } from "../../../constants/Messages";
 
+/**
+ * アカウント登録フォームの表示部品(AccountForm の CREATE モードで使用)。
+ *
+ * ユーザーID・アカウント名・パスワード・パスワード再入力の入力欄と、
+ * キャンセル・登録ボタンを画面中央のカードに表示する。
+ * 値の保持や登録処理は持たず、親から渡された値と関数を使うだけの表示専用の部品。
+ *
+ * @param props.userId                   ユーザーIDの入力値
+ * @param props.setUserId                ユーザーIDを更新する関数
+ * @param props.accountName              アカウント名の入力値
+ * @param props.setAccountName           アカウント名を更新する関数
+ * @param props.password                 パスワードの入力値
+ * @param props.setPassword              パスワードを更新する関数
+ * @param props.passwordReinput          パスワード再入力の入力値
+ * @param props.setPasswordReinput       パスワード再入力を更新する関数
+ * @param props.showPassword             パスワードを平文で表示するか
+ * @param props.showPasswordReinput      パスワード再入力を平文で表示するか
+ * @param props.onTogglePassword         パスワードの表示/非表示を切り替える処理
+ * @param props.onTogglePasswordReinput  パスワード再入力の表示/非表示を切り替える処理
+ * @param props.onCancel                 キャンセルボタン押下時の処理
+ * @param props.onCreate                 登録ボタン押下時の処理
+ * @param props.title                    フォームのタイトル
+ * @param props.onSubmitButtonName       登録ボタンに表示する文言
+ */
 const CreateForm = ({
   userId,
   setUserId,
@@ -44,6 +68,7 @@ const CreateForm = ({
   return (
     <Box
       sx={{
+        // カードを画面の中央に配置する
         minHeight: "100vh",
         display: "flex",
         justifyContent: "center",

@@ -8,6 +8,14 @@ import { useAuthStore } from "../../stores/authStore";
 import { PERMISSION_SUPER_ADMIN } from "../../constants/Permission";
 import { Messages } from "../../constants/Messages";
 
+/**
+ * アカウント登録画面。
+ *
+ * ユーザーID・アカウント名・パスワード(確認用を含む)を入力して、新しいアカウントを登録する。
+ * 画面の見た目は AccountForm(CREATE モード)に任せ、
+ * この画面は入力チェックと登録APIの呼び出し、登録後の画面遷移を担当する。
+ * 登録後・キャンセル時はアカウント一覧画面へ戻る。
+ */
 const AccountCreate = () => {
   const {
     userId,
@@ -35,8 +43,15 @@ const AccountCreate = () => {
     navigate(RoutePath.accountManage);
   };
 
+  /**
+   * 入力内容を確認し、問題がなければアカウントを登録する。
+   * 登録に成功したらアカウント一覧画面へ戻る。
+   */
   const handleAccountCreate = async () => {
     try {
+      // 入力チェックはAPIを呼ぶ前にフロントでも行う。
+      // 明らかに不正な値で無駄な通信をしないため。
+      // (サーバー側でも同じ検証をしている。フロントの検証だけでは回避できるため)
       if (!userId.trim() || userId.length > 20) {
         return;
       }
@@ -67,7 +82,7 @@ const AccountCreate = () => {
       };
 
       const res = await api.post("/auth/create", request);
-      if (res.status != 401) {
+      if (res.status != 201) {
         // TODO エラーメッセージの表示方法は要検討
         return;
       }

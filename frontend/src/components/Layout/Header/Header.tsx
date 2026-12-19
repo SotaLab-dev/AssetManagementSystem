@@ -22,7 +22,20 @@ type HeaderProps = {
   onMenuClick?: () => void;
 };
 
+/**
+ * 画面上部に固定表示するヘッダー。
+ *
+ * mode によって内容を切り替える。
+ * ・MAIN(ログイン後): サイドバーの開閉ボタン・システム名・情報メニュー(アカウント管理/ログアウト)
+ * ・LOGIN(ログイン前): システム名のみ(メニューは出さない)
+ *
+ * @param props.mode        表示モード(AppMode.MAIN / AppMode.LOGIN)
+ * @param props.sidebarOpen サイドバーが開いているか。MAIN のときだけ使う
+ * @param props.onMenuClick サイドバーの開閉ボタン押下時の処理。MAIN のときだけ使う
+ */
 const Header = ({ mode, sidebarOpen, onMenuClick }: HeaderProps) => {
+  // 情報メニュー(Popover)をどのボタンの位置に表示するかを保持する。
+  // null のときは閉じている
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
@@ -33,6 +46,9 @@ const Header = ({ mode, sidebarOpen, onMenuClick }: HeaderProps) => {
   const handleClose = () => {
     setAnchorEl(null);
   };
+
+  // サイドバーが開いている間は、その幅の分だけヘッダーを右にずらして重ならないようにする。
+  // ログイン前の画面にはサイドバーが無いので 0
   const sidebarWidth = mode === AppMode.MAIN && sidebarOpen ? DRAWER_WIDTH : 0;
 
   const user = useAuthStore((s) => s.user);
@@ -48,6 +64,8 @@ const Header = ({ mode, sidebarOpen, onMenuClick }: HeaderProps) => {
     >
       {mode === AppMode.MAIN && (
         <Toolbar>
+          {/* サイドバーが閉じているときだけ開くボタンを出す。
+                        開いているときの閉じるボタンは、サイドバー側に置いている */}
           {!sidebarOpen && (
             <IconButton onClick={onMenuClick} aria-label="サイドバーを開閉">
               <MenuIcon />

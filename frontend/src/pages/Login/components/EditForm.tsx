@@ -12,6 +12,33 @@ import AppButton from "../../../components/ui/AppButton";
 import type { AccountEditProps } from "../../../types/AccountForm";
 import { Messages } from "../../../constants/Messages";
 
+/**
+ * アカウント編集フォームの表示部品(AccountForm の EDIT モードで使用)。
+ *
+ * ユーザーID(変更不可)・アカウント名・現在のパスワード・新しいパスワード・
+ * 新しいパスワードの確認用の入力欄と、キャンセル・更新ボタンを画面中央のカードに表示する。
+ * 値の保持や更新処理は持たず、親から渡された値と関数を使うだけの表示専用の部品。
+ *
+ * @param props.userId                       ユーザーID(表示のみ。変更不可)
+ * @param props.accountName                  アカウント名の入力値
+ * @param props.setAccountName               アカウント名を更新する関数
+ * @param props.currentPassword              現在のパスワードの入力値
+ * @param props.setCurrentPassword           現在のパスワードを更新する関数
+ * @param props.newPassword                  新しいパスワードの入力値
+ * @param props.setNewPassword               新しいパスワードを更新する関数
+ * @param props.newPasswordReinput           新しいパスワード(確認用)の入力値
+ * @param props.setNewPasswordReinput        新しいパスワード(確認用)を更新する関数
+ * @param props.showCurrentPassword          現在のパスワードを平文で表示するか
+ * @param props.showNewPassword              新しいパスワードを平文で表示するか
+ * @param props.showNewPasswordReinput       新しいパスワード(確認用)を平文で表示するか
+ * @param props.onToggleCurrentPassword      現在のパスワードの表示/非表示を切り替える処理
+ * @param props.onToggleNewPassword          新しいパスワードの表示/非表示を切り替える処理
+ * @param props.onToggleNewPasswordReinput   新しいパスワード(確認用)の表示/非表示を切り替える処理
+ * @param props.onCancel                     キャンセルボタン押下時の処理
+ * @param props.onUpdate                     更新ボタン押下時の処理
+ * @param props.title                        フォームのタイトル
+ * @param props.onSubmitButtonName           更新ボタンに表示する文言
+ */
 const EditForm = ({
   userId,
   accountName,
@@ -36,6 +63,7 @@ const EditForm = ({
   return (
     <Box
       sx={{
+        // カードを画面の中央に配置する
         minHeight: "100vh",
         display: "flex",
         justifyContent: "center",
@@ -54,6 +82,7 @@ const EditForm = ({
             {title}
           </Typography>
 
+          {/* ユーザーIDは編集対象のアカウントを特定する値のため、変更させず表示だけにする */}
           <AppTextField
             label={Messages.accountEdit.userId}
             value={userId}

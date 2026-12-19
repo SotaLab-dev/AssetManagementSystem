@@ -26,9 +26,23 @@ type AssetFormProps = {
   onCancel: () => void;
 };
 
+/**
+ * 備品の入力フォーム(登録画面・編集画面で共通使用)。
+ *
+ * 備品名・カテゴリ・状態・購入日・備考を入力して保存する。
+ * mode によって動作が変わる。
+ * ・CREATE: 新規登録(POST)。管理番号の欄は表示しない(サーバー側で自動採番されるため)
+ * ・EDIT  : 既存備品の更新(PUT)。管理番号は変更不可で表示のみ
+ * 保存に成功すると備品一覧画面へ戻る。
+ *
+ * @param props.initialAsset 編集対象の備品。編集時に入力欄の初期値として使う。登録時は渡さない
+ * @param props.mode         フォームの動作(AssetMode.CREATE / AssetMode.EDIT)
+ * @param props.onCancel     キャンセルボタン押下時の処理
+ */
 const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
   const navigate = useNavigate();
 
+  // 編集時は渡された備品の値を、登録時は空(状態は既定値)を初期値にする
   const [id] = useState<string>(initialAsset?.id ?? "");
   const [assetName, setAssetName] = useState<string>(
     initialAsset?.assetName ?? "",
@@ -45,10 +59,17 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
   const [purchaseDate, setPurchaseDate] = useState<string | null>(
     initialAsset?.purchaseDate ?? null,
   );
+
+  // 項目名ごとのエラーメッセージ(複数ある場合は配列)
   const [remarks, setRemarks] = useState<string>(initialAsset?.remarks ?? "");
   const [errors, setErrors] = useState<Record<string, string[]>>({});
 
+  /**
+   * 入力内容を検証し、問題がなければ登録または更新のAPIを呼び出す。
+   * 保存に成功したら備品一覧画面へ戻る。
+   */
   const handleSave = async () => {
+    // 入力チェックはAPIを呼ぶ前に行い、エラーがあれば項目ごとに表示して保存しない
     const validation = validateForm([
       {
         key: "assetName",
@@ -97,6 +118,7 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
       return; // エラーがあるの で保存しない
     }
 
+    // 管理番号は送らない。登録時はサーバー側で採番し、更新時は変更しないため
     const request = {
       assetName: assetName,
       category: assetCategory,
@@ -132,6 +154,8 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
     <Card>
       <CardContent>
         <Stack spacing={3}>
+          {/* maxLength を入力欄にも設定しているのは、上限を超える文字を入力できないようにするため。
+                        上限の値は、検証・APIと同じ MaxValue を参照して食い違いを防ぐ */}
           <AppTextField
             label={Messages.assetForm.assetName}
             value={assetName}
@@ -167,6 +191,8 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
             }}
           />
 
+          {/* 管理番号は登録時に自動採番されるため、登録画面では表示せず、
+                        編集画面でのみ確認用に(変更不可で)表示する */}
           {mode == AssetMode.EDIT && (
             <AppTextField
               label={Messages.assetForm.managementNumber}
@@ -187,6 +213,8 @@ const AssetForm = ({ initialAsset, mode, onCancel }: AssetFormProps) => {
             type="date"
             value={purchaseDate ?? ""}
             onChange={(event) => {
+              // 日付を消したときは空文字ではなく null にする。
+              // APIの購入日は「日付または未設定(null)」で、空文字は受け付けないため
               setPurchaseDate(
                 event.target.value === "" ? null : event.target.value,
               );

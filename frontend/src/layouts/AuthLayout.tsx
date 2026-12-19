@@ -4,6 +4,12 @@ import { Outlet } from "react-router-dom";
 import { Toolbar } from "@mui/material";
 import { AppMode } from "../types/AppMode";
 
+/**
+ * ログイン前の画面に共通のレイアウト。
+ *
+ * サイドバーとフッターは無く、システム名だけのヘッダーを表示し、
+ * その下にログイン・アカウント登録・アカウント編集の各画面(Outlet)を表示する。
+ */
 const AuthLayout = () => {
   return (
     <Box
