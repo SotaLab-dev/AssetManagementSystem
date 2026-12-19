@@ -13,7 +13,7 @@ const Routes = {
 
   assetCreate: "/assets/create",
 
-  assetEdit: "/assets/edit/:id",
+  assetEdit: "/asset/edit/:id",
 
   users: "/users",
 

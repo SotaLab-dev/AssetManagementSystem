@@ -55,7 +55,7 @@ export const useAssetSelection = ({
   const handleDelete = async (id: string) => {
     try {
       const res = await api.delete(`/assets/${id}`);
-      if (res.status === 200) {
+      if (res.status === 204) {
         const data = await GetAssets();
         setAssets(data);
 
