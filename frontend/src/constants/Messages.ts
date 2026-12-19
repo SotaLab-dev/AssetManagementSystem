@@ -192,9 +192,10 @@ export const Messages = {
     },
   },
   apiErrorMessages: {
-    connectionFailed :"サーバーに接続できません。ネットワークを確認してください。",
-    serverError: "サーバーでエラーが発生しました。しばらくしてからやり直してください。",
-    unknownError : "予期しないエラーが発生しました。",
-
+    connectionFailed:
+      "サーバーに接続できません。ネットワークを確認してください。",
+    serverError:
+      "サーバーでエラーが発生しました。しばらくしてからやり直してください。",
+    unknownError: "予期しないエラーが発生しました。",
   },
 };
