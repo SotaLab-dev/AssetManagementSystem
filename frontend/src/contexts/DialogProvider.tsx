@@ -9,7 +9,7 @@ type DialogConfig = {
 };
 
 type DialogContextType = {
-  showDialog: (config: DialogConfig) => void;
+  showDialog: (config: Omit<DialogConfig, "open">) => void;
   closeDialog: () => void;
 };
 

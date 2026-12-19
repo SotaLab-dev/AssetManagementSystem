@@ -2,10 +2,12 @@ import { useNavigate } from "react-router-dom";
 import Routes from "../../../constants/Routes";
 import api from "../../../services/api/axios";
 import { useAuthStore } from "../../../stores/authStore";
+import { useErrorDialog } from "../../../components/common/ErrorDialog/ErrorDialog";
 
 const useAuth = () => {
   const navigate = useNavigate();
   const setUser = useAuthStore((s) => s.setUser);
+  const { showApiError } = useErrorDialog();
 
   const handleLogin = async (
     userId: string,
@@ -43,7 +45,9 @@ const useAuth = () => {
       setUser(res.data);
       navigate(Routes.dashboard);
     } catch (error) {
-      console.log("API Error");
+      showApiError(error, {
+        401: "ユーザーID・アカウント名・パスワードのいずれかが間違っています。",
+      });
     }
   };
 

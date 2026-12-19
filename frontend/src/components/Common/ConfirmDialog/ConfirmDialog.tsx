@@ -19,8 +19,8 @@ export const useConfirmDialog = () => {
           <Button onClick={closeDialog}>{Messages.buttonName.cancel}</Button>
           <Button
             onClick={async () => {
-              await onOk();
               closeDialog();
+              await onOk();
             }}
             variant="contained"
           >
@@ -28,7 +28,6 @@ export const useConfirmDialog = () => {
           </Button>
         </>
       ),
-      open: false,
     });
   };
   return {
